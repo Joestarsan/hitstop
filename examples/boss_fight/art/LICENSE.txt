@@ -1,0 +1,3 @@
+The drawings in this folder are the characters of github.com/Joestarsan.
+They are here so that the example builds. They are not covered by the MIT
+license of the code: please do not use them in your own profile or product.
