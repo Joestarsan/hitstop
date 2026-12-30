@@ -1,6 +1,8 @@
 """The finished file, and a check that GitHub will really play it."""
 import pathlib
 import re
+from xml.parsers import expat
+from xml.sax.saxutils import escape
 
 STILL = '@media(prefers-reduced-motion:reduce){*{animation:none!important}}'
 
@@ -19,7 +21,7 @@ def svg(width, height, title, loops, body, defs='', corner=14):
     """Put the scene together. Without motion every element falls back to its plain attributes."""
     css = ''.join(''.join(loop.css) for loop in loops)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
-            f'height="{height}" role="img"><title>{title}</title><style>{css}{STILL}</style><defs>{defs}</defs>'
+            f'height="{height}" role="img"><title>{escape(title)}</title><style>{css}{STILL}</style><defs>{defs}</defs>'
             f'<clipPath id="all"><rect width="{width}" height="{height}" rx="{corner}"/></clipPath>'
             f'<g clip-path="url(#all)">{body}</g></svg>')
 
@@ -30,6 +32,10 @@ def problems(text):
     found = [why for pattern, why in BROKEN if re.search(pattern, bare)]
     if 'prefers-reduced-motion' not in bare:
         found.append('no still version for people who turn motion off')
+    try:
+        expat.ParserCreate(namespace_separator=' ').Parse(text, True)
+    except expat.ExpatError as error:
+        found.append(f'broken XML, the picture will not open: {error}')
     return found
 
 
