@@ -11,7 +11,7 @@ from .loop import Loop
 from .move import Move
 from .text import Font
 
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 __all__ = [
     'Actor', 'Font', 'Loop', 'Move', 'Picture',
     'back', 'clamp', 'ease_in', 'ease_in_out', 'ease_out', 'lerp', 'linear', 'snap', 'spring', 'throw',
