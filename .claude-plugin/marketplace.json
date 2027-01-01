@@ -1,0 +1,14 @@
+{
+  "name": "hitstop",
+  "owner": {
+    "name": "Joestarsan"
+  },
+  "description": "Animated GitHub profile README generator for Claude Code, Codex and Cursor. Design a whole profile around your real projects, with a skyline, terminal or boss fight SVG. No API key.",
+  "plugins": [
+    {
+      "name": "hitstop",
+      "source": "./",
+      "description": "Animated GitHub profile README generator for Claude Code, Codex and Cursor. Design a whole profile around your real projects, with a skyline, terminal or boss fight SVG. No API key."
+    }
+  ]
+}
