@@ -1,0 +1,23 @@
+{
+  "login": "Joestarsan",
+  "style": "skyline",
+  "theme": "violet",
+  "line": "MOTION FOR READMES",
+  "intro": "I build tools for people who make things with AI. Start with an animated README or translate the words in an image.",
+  "projects": [
+    {
+      "full_name": "Joestarsan/hitstop",
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "summary": "Design a GitHub profile and export a small animated SVG."
+    },
+    {
+      "full_name": "Joestarsan/only-the-words",
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "summary": "Translate the text in an image while preserving the surrounding pixels."
+    }
+  ]
+}

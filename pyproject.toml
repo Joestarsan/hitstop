@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hitstop"
-version = "0.1.0"
+version = "0.2.0"
 description = "Game feel for GitHub READMEs: jumps, hits and boss fights in one SVG file, no JavaScript"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -15,6 +15,9 @@ dependencies = []
 [project.optional-dependencies]
 text = ["fonttools[woff]"]
 pictures = ["pillow"]
+
+[project.scripts]
+hitstop = "hitstop.__main__:main"
 
 [project.urls]
 Home = "https://github.com/Joestarsan/hitstop"

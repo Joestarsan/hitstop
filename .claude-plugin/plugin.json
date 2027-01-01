@@ -1,0 +1,9 @@
+{
+  "name": "hitstop",
+  "version": "0.2.0",
+  "description": "Animated GitHub profile README generator for Claude Code, Codex and Cursor. Design a whole profile around your real projects, with a skyline, terminal or boss fight SVG. No API key.",
+  "license": "MIT",
+  "author": {
+    "name": "Joestarsan"
+  }
+}

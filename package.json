@@ -1,0 +1,15 @@
+{
+  "name": "hitstop",
+  "version": "0.2.0",
+  "description": "Animated GitHub profile README generator. Put your name in a boss fight SVG.",
+  "license": "MIT",
+  "bin": {
+    "hitstop": "bin.cjs"
+  },
+  "files": [
+    "bin.cjs",
+    "make_fight.py",
+    "hitstop/*.py"
+  ],
+  "repository": "github:Joestarsan/hitstop"
+}

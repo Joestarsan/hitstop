@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>Hitstop – animated GitHub profile README generator</title>
+<meta name="description" content="Build an animated profile with a midnight skyline, a terminal or an arcade boss fight. Make a free animated SVG for a GitHub profile README, share a remix or save a poster. No login, API key or installation.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#13131c;--paper:#faf6eb;--muted:#afacb9;--mint:#7af6df;--line:#383744}
+body{margin:auto;background:#0e0d15;color:var(--paper);font:16px/1.5 system-ui,sans-serif;max-width:1400px;padding:0 5vw 42px}
+a{color:inherit;text-underline-offset:4px}
+header,footer,.actions,.title,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,.title{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;font-weight:950;font-style:italic;letter-spacing:-1px}
+.brand span{color:var(--mint);letter-spacing:-3px;margin-right:8px}
+header a,footer,small,.note{font-size:14px;color:var(--muted)}
+h1{margin:0;font-size:clamp(34px,4.4vw,69px);line-height:1;letter-spacing:-.06em}
+h1 em{font-style:normal;color:var(--mint)}
+.title{margin:5vh 0 30px;align-items:end}
+main{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(286px,1fr);gap:26px;align-items:start}
+section{min-width:0}
+#preview{display:block;width:100%;aspect-ratio:1080/520;background:var(--ink);border-radius:12px;outline:1px solid var(--line)}
+button,input,select,.btn,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;background:#21202c;color:var(--paper);padding:11px 15px}
+button,.btn{cursor:pointer;font-weight:650;font-size:15px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid #ffbd68;outline-offset:2px}
+[hidden]{display:none!important}
+input,select,textarea{width:100%;background:#101019;display:block;margin-top:5px}
+.actions{margin-top:18px}
+.primary{background:var(--mint);color:#13131c;border-color:transparent}
+[aria-disabled=true],:disabled{opacity:.5;pointer-events:none}
+form{background:#191822;border-radius:14px;border:1px solid var(--line);padding:20px;display:grid;gap:13px;min-width:0}
+label,summary{font-weight:600;font-size:14px}
+input,select{font-weight:450;font-size:16px}
+summary{cursor:pointer;color:var(--mint)}
+details label{display:block;margin-top:10px}
+.row>*{flex:1;min-width:112px}
+textarea{font:14px/1.5 ui-monospace,monospace;resize:vertical;min-height:70px;color:#c2bdcf}
+#status{font-size:14px;color:var(--mint);min-height:24px;margin:10px 0}
+footer{border-top:1px solid var(--line);padding-top:20px;margin-top:32px}
+p{margin:10px 0}
+#issue{font-size:14px;color:#ffae80}
+#issue:empty{display:none}
+@media(max-width:850px){
+main{display:flex;flex-direction:column;gap:15px}
+section{display:contents}
+#preview{order:0}
+form{order:1;width:100%}
+.actions{order:2;margin:0}
+#status{order:3;margin:0;min-height:0}
+section details{order:4;width:100%}
+.title{margin:26px 0 18px}
+header{padding:15px 0}
+button,.btn{padding:10px 12px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>///</span> HITSTOP</div><a href="https://github.com/Joestarsan/hitstop">View on GitHub ↗</a></header>
+<div class="title"><h1>Give your profile <em>motion.</em></h1><small>Animated SVG for your GitHub README</small></div>
+<main>
+<section>
+<img id="preview" alt="Preview of your animated profile">
+<div class="actions">
+<a class="btn primary" id="save" download="fight.svg">Download SVG ↓</a>
+<button id="copy">Copy README</button>
+<button id="remix">Share remix</button>
+<button id="poster">Save PNG</button>
+</div>
+<div role="status" id="status"></div>
+<details id="guide"><summary>How do I put it on GitHub?</summary>
+<p>Save <b>fight.svg</b>. Upload it next to <b>README.md</b> in your profile or project repository. Paste this line into the README and commit both files.</p>
+<textarea aria-label="README Markdown" id="snippet" readonly></textarea>
+<p class="note">For a profile, use a public repository with the same name as your GitHub username. The SVG runs on its own, even if you delete the editor.</p>
+</details>
+<textarea id="manual" aria-label="Copy this text" hidden readonly></textarea>
+</section>
+<form id="fields">
+<label>Name or project<input id="player" maxlength="39" value="Player 1" autocomplete="off"></label>
+<div class="row">
+<label>Style<select id="style"><option value="fight">Boss fight</option><option value="skyline">Skyline</option><option value="terminal">Terminal</option></select></label>
+<label id="story">Story<select id="preset"></select></label>
+<label>World<select id="world"><option value="ember">Sunset</option><option value="jade">Jade</option><option value="violet">Twilight</option></select></label>
+</div>
+<label id="subtitle" hidden>One line about you<input id="line" maxlength="32" value="I MAKE TINY GAMES"></label>
+<label id="opponent">Final boss<input id="boss" maxlength="32"></label>
+<details id="moves"><summary>Name your three attacks</summary>
+<label>First hit<input id="a" maxlength="32"></label>
+<label>Air strike<input id="b" maxlength="32"></label>
+<label>Finisher<input id="c" maxlength="32"></label>
+</details>
+<div id="issue" role="alert"></div>
+<button id="random" type="button">Surprise me ↻</button>
+</form>
+</main>
+<footer><span>Made by <a href="https://github.com/Joestarsan">Joestar</a> · Free and open source</span>
+<span>Everything renders on your device. Remix links include your labels.</span></footer>
+<script>
+'use strict'
+const bundle = /*BUNDLE*/null
+const $ = id => document.getElementById(id)
+const stories = {
+  'Office':['MONDAY','COFFEE','ONE MORE COFFEE','OUT OF OFFICE'],
+  'Student':['FINAL EXAMS','OPEN BOOK','ALL NIGHT','LUCKY GUESS'],
+  'Gamer':['999 PING','DODGE','RECONNECT','ONE LAST GAME'],
+  'Builder':['SCOPE CREEP','CUT THE BACKLOG','SHIP IT','LOG OFF'],
+  'Designer':['FINAL V9','UNDO','ALIGN','EXPORT FINAL FINAL'],
+  'Night owl':['BEDTIME','ONE MORE EPISODE','SKIP INTRO','SUNRISE'],
+  'Developer':['MERGE CONFLICT','GIT STATUS','REBASE','TESTS PASS'],
+  'Gym':['LEG DAY','WARM UP','ONE MORE REP','STAIRS'],
+  'Creator':['BLANK PAGE','FIRST DRAFT','CUT HALF','PUBLISH']
+}
+const fighters = ['player','boss','a','b','c'].map($)
+const presets = Object.keys(stories)
+for (const k of [...presets,'Custom']) $('preset').add(new Option(k,k))
+function applyStory(k) {
+  $('preset').value = k
+  if (k !== 'Custom') stories[k].forEach((v,i)=>fighters[i+1].value=v)
+}
+function label(value,i,style) {
+  const [center,top,width,size] = bundle.layouts[style][i]
+  const str=value.toUpperCase()
+  if (/^[A-Z0-9 ._!+#/-]+$/.test(str)) {
+    const units=str.length*6-1
+    const scale=Math.min(size,width/units)
+    const paths=[...str].map((ch,j)=>ch===' '?'':`<path transform="translate(${6*j})" d="${bundle.glyphs[ch]}"/>`).join('')
+    return `<g fill="#fff5d2" transform="translate(${(center-scale*units/2).toFixed(2)} ${(top+(size-scale)*3.5).toFixed(2)}) scale(${scale.toFixed(4)})">${paths}</g>`
+  }
+  // Preserve the local rendering of other writing systems inside the downloaded file.
+  const canvas=document.createElement('canvas')
+  const height=size*11
+  canvas.width=width*2
+  canvas.height=height*2
+  const pen=canvas.getContext('2d')
+  pen.scale(2,2)
+  pen.fillStyle='#fff5d2'
+  pen.font=`900 ${size*7.5}px system-ui, sans-serif`
+  pen.textBaseline='middle'
+  pen.textAlign='center'
+  pen.fillText(value,width/2,height/2,width-6)
+  return `<image x="${center-width/2}" y="${top-size*2}" width="${width}" height="${height}" href="${canvas.toDataURL()}"/>`
+}
+const xml = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function render(values,world,style) {
+  const colors = bundle.themes[world]
+  const hero=bundle.scenes[style].replace(/#[0-9a-f]{6}\b/g,hex=>{
+    const ix=bundle.themes.ember.indexOf(hex)
+    return ix<0 ? hex : colors[ix]
+  })
+  return hero.replace(/__NAME(\d)__/g,(_,i)=>label(values[i],Number(i),style))
+    .replace('__TITLE__',()=>xml(style!=='fight'?values.join(' | '):[values.slice(0,2).join(' vs '),values.slice(2).join(' / ')].join(' | ')))
+}
+let url,link,art
+function update() {
+  const style=$('style').value
+  const fight=style==='fight'
+  for(const id of ['story','opponent','moves','random']) $(id).hidden=!fight
+  $('subtitle').hidden=fight
+  $('preview').style.aspectRatio=fight?'1080/520':'1080/410'
+  const inputs=fight?fighters:[$('player'),$('line')]
+  const values=inputs.map(field=>field.value.trim())
+  const world=$('world').value
+  const usable=values.every((s,i)=>s && s.length<=inputs[i].maxLength && !/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069\ufffe\uffff]/.test(s))
+  $('issue').textContent=usable?'':'Fill all visible fields and check your moves. Remove control characters or shorten long labels.'
+  $('manual').hidden=true
+  $('status').textContent=''
+  $('save').setAttribute('aria-disabled',String(!usable))
+  for (const id of ['copy','poster','remix']) $(id).disabled=!usable
+  if(url) URL.revokeObjectURL(url)
+  $('save').removeAttribute('href')
+  $('snippet').value=''
+  if(!usable) return
+  art=render(values,world,style)
+  url=URL.createObjectURL(new Blob([art],{type:'image/svg+xml'}))
+  $('preview').src=$('save').href=url
+  const alt=fight?values.slice(0,2).join(' vs ')+' / '+values.slice(2).join(' / '):values.join(' - ')
+  $('preview').alt=alt
+  $('snippet').value=`![${alt.replace(/[\\\[\]<>&*_'\x60]/g,c=>'&#'+c.charCodeAt(0)+';')}](./fight.svg)`
+  link='https://joestarsan.github.io/hitstop/#'+new URLSearchParams({v:1,style,world,...Object.fromEntries(inputs.map((el,i)=>[el.id,values[i]]))})
+}
+async function copy(text,success) {
+  try { await navigator.clipboard.writeText(text); $('status').textContent=success }
+  catch { $('manual').hidden=false; $('manual').value=text; $('manual').select(); $('status').textContent='Select and copy the text below.' }
+}
+$('copy').onclick=()=>{ $('guide').open=true; copy($('snippet').value,'Copied. Upload fight.svg beside your README.') }
+$('remix').onclick=()=>copy(link,'Remix link copied. Your friend can change every label.')
+$('save').onclick=()=>{ $('guide').open=true }
+$('poster').onclick=async()=>{
+  const img=new Image()
+  const still=art.replace(/<style>[\s\S]*?<\/style>/,'')
+  const src=URL.createObjectURL(new Blob([still],{type:'image/svg+xml'}))
+  try {
+    img.src=src
+    await img.decode()
+    const canvas=document.createElement('canvas')
+    canvas.width=2160
+    canvas.height=img.naturalHeight*2
+    canvas.getContext('2d').drawImage(img,0,0,2160,canvas.height)
+    const a=document.createElement('a')
+    a.href=canvas.toDataURL()
+    a.download='fight.png'
+    a.click()
+  } catch { $('status').textContent='PNG unavailable in this browser. Download the SVG instead.' }
+  finally { URL.revokeObjectURL(src) }
+}
+$('fields').onsubmit=e=>e.preventDefault()
+$('fields').oninput=e=>{
+  if(e.target===$('preset')) applyStory(e.target.value)
+  else if(fighters.slice(1).includes(e.target)) $('preset').value='Custom'
+  update()
+}
+$('random').onclick=()=>{
+  const other=presets.filter(k=>k!==$('preset').value)
+  applyStory(other[Math.floor(Math.random()*other.length)])
+  $('world').selectedIndex=($('world').selectedIndex+1)%3
+  update()
+}
+function load() {
+  const params=new URLSearchParams(location.hash.slice(1))
+  applyStory('Office')
+  $('player').value='Player 1'
+  $('world').value=Object.keys(bundle.themes).includes(params.get('world')) ? params.get('world') : 'ember'
+  $('style').value=Object.keys(bundle.scenes).includes(params.get('style')) ? params.get('style') : 'fight'
+  $('line').value='I MAKE TINY GAMES'
+  for(const input of [...fighters,$('line')]) if(params.has(input.id)) input.value=params.get(input.id).slice(0,128)
+  $('preset').value=presets.find(k=>stories[k].every((s,i)=>s===fighters[i+1].value))||'Custom'
+  update()
+}
+window.addEventListener('hashchange',load)
+load()
+</script>
+</body>
+</html>
